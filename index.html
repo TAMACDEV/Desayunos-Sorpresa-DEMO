@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desayunos San Valentín</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="nube"></div>
+
+    <div class="glow uno"></div>
+<div class="glow dos"></div>
+
+<header class="hero">
+    <h1 class="titulo">Desayunos para sorprender a tu persona especial❤️✨</h1>
+    <p class="subtitulo">Sorprende a los que quieres con un rico desayuno</p>
+</header>
+
+<section class="seccion">
+    <h2>Paquetes Clásicos </h2>
+
+    <div class="card">
+    <h3>Paquete 1 - $190</h3>
+    <ul>
+        <li>1 Sándwich</li>
+    </ul>
+    <p>3 Hotcakes - 1 sabor</p>
+    <button onclick="abrirModal('Paquete 1',190)">Agregar al carrito</button>
+    <ul>
+        <li>1 Jugo</li>
+    </ul>
+    </div>
+
+    <div class="card">
+    <h3>Paquete 2 - $260</h3>
+    <ul>
+        <li>Coctel de frutas</li>
+    </ul>
+    <ul>
+        <li>1 Cuernito</li>
+    </ul>
+    <p>1 Waffle - 1 sabor</p>
+    <button onclick="abrirModal('Paquete 2',260)">Agregar al carrito</button>
+    
+    <ul>
+        <li>Lechita ó jugo</li>
+    </div>
+
+    <div class="card">
+    <h3>Paquete 3 - $360</h3>
+    <ul>
+        <li>1 Coctel de frutas</li>
+    </ul>
+    <ul>
+        <li>2 Cuernitos</li>
+    </ul>
+    <p>1 Waffle - 2 sabores</p>
+    <button onclick="abrirModal('Paquete 3',360)">Agregar al carrito</button>
+    <ul>
+        <li>Lechita ó jugo</li>
+    </ul>
+    </div>
+
+</section>
+
+<section class="seccion">
+    <h2>Paquetes sin azucar</h2>
+
+    <div class="card">
+    <h3>Paquete 1 - $190</h3>
+    <ul>
+        <li>1 Sándwich</li>
+        <li>Ensalada de frutas</li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+    <button onclick="agregarCarrito({nombre:'Paquete sin azúcar 1',precio:190})">Agregar al carrito</button>
+    </div>
+    </section>
+
+<section class="seccion">
+        <h2>Paquetes para cumpleaños</h2>
+
+    <div class="card">
+    <h3>Paquete 1 - $180</h3>
+    <ul>
+        <li>1 Sándwich</li>
+        <li>Ensalada de frutas</li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+    <button onclick="agregarCarrito({nombre:'Paquetes para cumpleaños 1',precio:180})">Agregar al carrito</button>
+</section>
+
+
+<!-- BOTÓN FLOTANTE CARRITO -->
+<div class="flecha-carrito" onclick="abrirCarrito()">🛒</div>
+
+<!-- PANEL LATERAL CARRITO -->
+<div id="carritoPanel" class="carrito">
+
+    <div class="carrito-header">
+    <h3>Tu Pedido</h3>
+    <button onclick="cerrarCarrito()">✖️</button>
+    </div>
+
+    <div id="listaCarrito"></div>
+
+    <p id="total"></p>
+
+    <h4>Datos del Cliente</h4>
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="text" id="telefono" placeholder="Teléfono">
+    <input type="text" id="direccion" placeholder="Dirección exacta">
+
+    <h4>Programar Pedido</h4>
+    <select id="programar" onchange="mostrarProgramacion()">
+    <option value="no">Para hoy</option>
+    <option value="si">Programar</option>
+    </select>
+
+    <div id="programacion" style="display:none;">
+    <input type="date" id="fecha">
+    <input type="time" id="hora">
+    </div>
+    <h4>¿Quieres agregar una nota sobre el pedido?</h4>
+    <textarea id="nota" placeholder="Escribe tu nota aquí..."></textarea>
+
+    <h4>¿Algna instrucción especial para la entrega?</h4>
+    <textarea id="instrucciones" placeholder="Por ejemplo: No tocar timbre, entregar en recepcion, llamar antes"></textarea>
+    <br>
+
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+    <button onclick="enviarWhatsApp()">Enviar pedido</button>
+
+</div>
+
+<!-- MODAL DE SABORES -->
+<div id="modalSabores" class="modal">
+    <div class="modal-contenido">
+    <h3 id="tituloModal"></h3>
+    <div id="listaSabores"></div>
+    <button onclick="confirmarSabor()">Confirmar</button>
+    <button onclick="cerrarModal()">Cancelar</button>
+    </div>
+</div>
+
+<!-- NOTIFICACIÓN VISUAL -->
+<div id="notificacion" class="notificacion"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
